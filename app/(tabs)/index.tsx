@@ -1,22 +1,30 @@
+// 1️⃣ Import
+import { useFonts } from "expo-font";
 import { LinearGradient } from "expo-linear-gradient";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function HomeScreen() {
+  const [fontsLoaded] = useFonts({
+    "PlusJakarta-Regular": require("../../assets/fonts/static/PlusJakartaSans-Regular.ttf"),
+    "PlusJakarta-Bold": require("../../assets/fonts/static/PlusJakartaSans-Bold.ttf"),
+  });
+
+  if (!fontsLoaded) {
+    return <ActivityIndicator size="large" color="#fff" />;
+  }
+
   return (
-    <LinearGradient
-      colors={["#6a11cb", "#2575fc"]}
-      style={styles.container}
-    >
+    <LinearGradient colors={["#6a11cb", "#2575fc"]} style={styles.container}>
       <View style={styles.card}>
         <Text style={styles.title}>✨ My First App ✨</Text>
-
-        <Text style={styles.name}>
-          My Name is Dita Liana
-        </Text>
-
-        <Text style={styles.subtitle}>
-          My Experience in Web Dev 🚀
-        </Text>
+        <Text style={styles.name}>My Name is Dita Liana</Text>
+        <Text style={styles.subtitle}>My Experience in Web Dev 🚀</Text>
 
         <TouchableOpacity style={styles.button}>
           <Text style={styles.buttonText}>Mulai</Text>
@@ -26,51 +34,54 @@ export default function HomeScreen() {
   );
 }
 
+// 3️⃣ StyleSheet DILETAKKAN DI SINI (paling bawah)
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
+    alignItems: "center",
   },
 
   card: {
-    backgroundColor: "#fff",
-    margin: 25,
-    padding: 30,
-    borderRadius: 20,
+    backgroundColor: "rgba(255,255,255,0.1)",
+    padding: 20,
+    borderRadius: 15,
+    width: "85%",
     alignItems: "center",
-    elevation: 6,
   },
 
   title: {
-    fontSize: 26,
-    fontWeight: "bold",
+    fontSize: 24,
+    color: "#fff",
+    fontFamily: "PlusJakarta-Bold",
     marginBottom: 10,
+    alignItems: "center",
   },
 
   name: {
     fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 8,
-    color: "#333",
+    color: "#fff",
+    fontFamily: "PlusJakarta-Regular",
+    alignItems: "center",
   },
 
   subtitle: {
     fontSize: 16,
-    color: "#555",
-    textAlign: "center",
-    marginBottom: 25,
+    color: "#fff",
+    fontFamily: "PlusJakarta-Regular",
+    marginBottom: 20,
+    alignItems: "center",
   },
 
   button: {
-    backgroundColor: "#2575fc",
-    paddingVertical: 12,
-    paddingHorizontal: 35,
-    borderRadius: 25,
+    backgroundColor: "#fff",
+    padding: 12,
+    borderRadius: 10,
+    alignItems: "center",
   },
 
   buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
+    color: "#2575fc",
+    fontFamily: "PlusJakarta-Bold",
   },
 });
